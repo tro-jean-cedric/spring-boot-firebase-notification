@@ -1,0 +1,13 @@
+services:
+  postgres-firebase-push:
+    container_name: 'postgres-firebase-push'
+    image: 'postgres:16-alpine3.20'
+    environment:
+      - 'POSTGRES_USER=newuser'
+      - 'POSTGRES_DB=firebasepush'
+      - 'POSTGRES_PASSWORD=secret'
+    ports:
+      - '15436:5432'
+
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
